@@ -13,6 +13,9 @@ import * as dotenv from "dotenv";
 // Express 애플리케이션 객체 생성
 const app = express()
 
+//환경변수 로드
+dotenv.config()
+
 // cors 설정
 app.use(cors())
 
@@ -21,7 +24,34 @@ app.use(cors())
 app.use(express.json()); // for parsing application/jso
 app.use(express.urlencoded({ extended: true })); // for parsing application/x-www-form-urlencoded
 
+//openai 설정
+const openai = new OpenAI({
+  apiKey: process.env.OPENAI_API_KEY,
+});
+
+const chatTest = async () => {
+  try {
+    // 제대로 실행될때 구문
+    const response = await openai.chat.completions.create({
+      model: "gpt-4o",
+      temperature: 1,
+      max_tokens: 4000,
+      messages: [
+        {
+          role: "user",
+          content: "집에 가고 싶어 보내줘",
+        },
+      ],
+    });
+    console.log("🚀 response:", response.choices[0].message);
+  } catch (error) {
+    // try에서 에러났을때 처리할 구문
+    console.log(error);
+  }
+};
+
 // 서버 실행
 app.listen(8080, () => {
   console.log("서버 ON")
+  chatTest();
 })
