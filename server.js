@@ -117,5 +117,5 @@ app.post("/message", async (req, res) => {
 // 서버 실행
 app.listen(8080, () => {
   console.log("서버 ON")
-  chatTest();
+  //chatTest();
 })
